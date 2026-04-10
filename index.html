@@ -1,0 +1,1162 @@
+<!DOCTYPE html>
+<html lang="ja">
+<head>
+  <meta charset="UTF-8">
+  <meta name="viewport" content="width=device-width, initial-scale=1.0">
+  <title>株式会社マイソール | ワイン・サービスコンサルティング</title>
+  <link rel="preconnect" href="https://fonts.googleapis.com">
+  <link rel="preconnect" href="https://fonts.gstatic.com" crossorigin>
+  <link href="https://fonts.googleapis.com/css2?family=Cormorant+Garamond:ital,wght@0,300;0,400;0,500;0,600;1,300;1,400;1,500&family=Noto+Serif+JP:wght@300;400;500;600&display=swap" rel="stylesheet">
+  <style>
+    /* =============================================
+       PALETTE D — Ivory & Charcoal
+    ============================================= */
+    :root {
+      --charcoal:      #2C2C2C;
+      --charcoal-mid:  #383838;
+      --charcoal-lt:   #4A4A4A;
+      --charcoal-dk:   #1A1A1A;
+      --offwhite:      #FFFEF9;
+      --cream:         #F5F2ED;
+      --pale:          #EFEDE8;
+      --gold:          #C9A96E;
+      --gold-dark:     #A07840;
+      --gold-light:    #E0C99A;
+      --gold-pale:     #F5EDD8;
+      --white:         #FFFFFF;
+      --text-dark:     #1A1A1A;
+      --text-mid:      #4A4A4A;
+      --text-light:    #8A8A8A;
+    }
+
+    *, *::before, *::after { margin: 0; padding: 0; box-sizing: border-box; }
+    html { scroll-behavior: smooth; }
+
+    body {
+      font-family: 'Noto Serif JP', serif;
+      background: var(--offwhite);
+      color: var(--text-dark);
+      line-height: 1.8;
+      overflow-x: hidden;
+    }
+
+    /* =============================================
+       NAVIGATION
+    ============================================= */
+    #navbar {
+      position: fixed;
+      top: 0; left: 0; right: 0;
+      z-index: 1000;
+      padding: 24px 60px;
+      display: flex;
+      justify-content: space-between;
+      align-items: center;
+      transition: all 0.5s ease;
+    }
+    #navbar.scrolled {
+      background: rgba(26,26,26,0.96);
+      backdrop-filter: blur(14px);
+      padding: 15px 60px;
+      box-shadow: 0 1px 30px rgba(0,0,0,0.5);
+    }
+
+    .nav-logo { text-decoration: none; }
+    .nav-logo-en {
+      font-family: 'Cormorant Garamond', serif;
+      font-size: 24px;
+      font-weight: 400;
+      color: var(--white);
+      letter-spacing: 0.2em;
+      display: block;
+      line-height: 1;
+    }
+    .nav-logo-jp {
+      font-size: 9px;
+      letter-spacing: 0.35em;
+      color: var(--gold);
+      margin-top: 4px;
+      display: block;
+    }
+
+    .nav-right { display: flex; align-items: center; gap: 40px; }
+
+    .nav-links { display: flex; gap: 32px; list-style: none; align-items: center; }
+    .nav-links a {
+      font-family: 'Cormorant Garamond', serif;
+      font-size: 15px;
+      color: rgba(255,255,255,0.8);
+      text-decoration: none;
+      letter-spacing: 0.12em;
+      transition: color 0.3s;
+      position: relative;
+    }
+    .nav-links a::after {
+      content: '';
+      position: absolute;
+      bottom: -3px; left: 0;
+      width: 0; height: 1px;
+      background: var(--gold);
+      transition: width 0.3s;
+    }
+    .nav-links a:hover { color: var(--gold); }
+    .nav-links a:hover::after { width: 100%; }
+
+    /* Contact nav link — styled as button */
+    .nav-cta-link {
+      background: var(--gold) !important;
+      color: var(--charcoal-dk) !important;
+      padding: 9px 22px !important;
+      letter-spacing: 0.15em !important;
+      font-weight: 500 !important;
+      transition: background 0.3s, transform 0.2s !important;
+    }
+    .nav-cta-link::after { display: none !important; }
+    .nav-cta-link:hover {
+      background: var(--gold-light) !important;
+      color: var(--charcoal-dk) !important;
+      transform: translateY(-1px);
+    }
+
+    .nav-lang { display: flex; gap: 6px; }
+    .lang-btn {
+      font-family: 'Cormorant Garamond', serif;
+      font-size: 12px;
+      color: rgba(255,255,255,0.5);
+      background: none;
+      border: 1px solid rgba(255,255,255,0.25);
+      padding: 4px 10px;
+      cursor: pointer;
+      transition: all 0.3s;
+      letter-spacing: 0.08em;
+    }
+    .lang-btn.active, .lang-btn:hover { color: var(--gold); border-color: var(--gold); }
+
+    /* =============================================
+       FLOATING CTA BUTTON
+    ============================================= */
+    #floatCta {
+      position: fixed;
+      bottom: 36px;
+      right: 36px;
+      z-index: 998;
+      display: flex;
+      flex-direction: column;
+      align-items: center;
+      gap: 0;
+      opacity: 0;
+      transform: translateY(20px);
+      transition: opacity 0.4s, transform 0.4s;
+      pointer-events: none;
+    }
+    #floatCta.show { opacity: 1; transform: translateY(0); pointer-events: auto; }
+
+    .float-cta-btn {
+      display: block;
+      background: var(--gold);
+      color: var(--charcoal-dk);
+      font-family: 'Cormorant Garamond', serif;
+      font-size: 14px;
+      font-weight: 500;
+      letter-spacing: 0.2em;
+      padding: 16px 28px;
+      text-decoration: none;
+      text-align: center;
+      box-shadow: 0 8px 32px rgba(201,169,110,0.55);
+      transition: all 0.3s;
+      white-space: nowrap;
+    }
+    .float-cta-btn:hover {
+      background: var(--gold-light);
+      box-shadow: 0 12px 40px rgba(201,169,110,0.7);
+      transform: translateY(-3px);
+    }
+    .float-cta-sub {
+      font-size: 10px;
+      color: var(--charcoal-dk);
+      background: var(--gold-pale);
+      padding: 4px 16px;
+      letter-spacing: 0.15em;
+      text-align: center;
+      width: 100%;
+    }
+
+    /* =============================================
+       HERO
+    ============================================= */
+    #hero {
+      height: 100vh;
+      min-height: 700px;
+      background:
+        linear-gradient(150deg, rgba(16,16,16,0.90) 0%, rgba(44,44,44,0.82) 55%, rgba(60,60,60,0.70) 100%),
+        url('https://images.unsplash.com/photo-1414235077428-338989a2e8c0?w=1920&auto=format&fit=crop&q=80') center/cover no-repeat;
+      display: flex;
+      flex-direction: column;
+      justify-content: center;
+      align-items: center;
+      text-align: center;
+      position: relative;
+      overflow: hidden;
+    }
+
+    .hero-bg-text {
+      position: absolute;
+      right: -2%; top: 50%;
+      transform: translateY(-50%);
+      font-family: 'Cormorant Garamond', serif;
+      font-size: clamp(180px, 22vw, 320px);
+      font-style: italic;
+      font-weight: 300;
+      color: rgba(255,255,255,0.035);
+      white-space: nowrap;
+      user-select: none;
+      line-height: 1;
+    }
+
+    .hero-content { position: relative; z-index: 1; padding: 0 20px; }
+
+    .hero-eyebrow {
+      font-family: 'Cormorant Garamond', serif;
+      font-size: 12px;
+      letter-spacing: 0.5em;
+      color: var(--gold);
+      text-transform: uppercase;
+      margin-bottom: 36px;
+    }
+
+    .hero-title {
+      font-family: 'Cormorant Garamond', serif;
+      font-size: clamp(36px, 5.5vw, 72px);
+      font-weight: 300;
+      color: var(--white);
+      line-height: 1.25;
+      letter-spacing: 0.04em;
+      margin-bottom: 28px;
+    }
+    .hero-title em { font-style: italic; color: var(--gold-light); }
+
+    .hero-rule {
+      width: 1px; height: 60px;
+      background: linear-gradient(to bottom, transparent, var(--gold), transparent);
+      margin: 0 auto 28px;
+    }
+
+    .hero-sub {
+      font-size: clamp(13px, 1.4vw, 15px);
+      color: rgba(255,255,255,0.6);
+      letter-spacing: 0.25em;
+      margin-bottom: 52px;
+      font-weight: 300;
+    }
+
+    /* Hero CTA — filled gold, strong emphasis */
+    .hero-cta {
+      display: inline-block;
+      font-family: 'Cormorant Garamond', serif;
+      font-size: 16px;
+      font-weight: 500;
+      letter-spacing: 0.25em;
+      color: var(--charcoal-dk);
+      background: var(--gold);
+      padding: 20px 60px;
+      text-decoration: none;
+      text-transform: uppercase;
+      transition: all 0.4s ease;
+      box-shadow: 0 8px 36px rgba(201,169,110,0.5);
+      position: relative;
+      overflow: hidden;
+    }
+    .hero-cta::before {
+      content: '';
+      position: absolute;
+      inset: 0;
+      background: rgba(255,255,255,0);
+      transition: background 0.3s;
+    }
+    .hero-cta:hover { background: var(--gold-light); transform: translateY(-3px); box-shadow: 0 14px 44px rgba(201,169,110,0.65); }
+    .hero-cta-note {
+      display: block;
+      font-size: 11px;
+      color: rgba(255,255,255,0.45);
+      letter-spacing: 0.2em;
+      margin-top: 14px;
+    }
+
+    /* Michelin Bar */
+    .michelin-bar {
+      position: absolute;
+      bottom: 0; left: 0; right: 0;
+      background: rgba(0,0,0,0.5);
+      backdrop-filter: blur(12px);
+      border-top: 1px solid rgba(201,169,110,0.2);
+      padding: 0 60px;
+      display: flex;
+      align-items: stretch;
+      height: 72px;
+      overflow-x: auto;
+      scrollbar-width: none;
+    }
+    .michelin-bar::-webkit-scrollbar { display: none; }
+    .michelin-bar-label {
+      display: flex; align-items: center;
+      font-family: 'Cormorant Garamond', serif;
+      font-size: 10px; letter-spacing: 0.4em;
+      color: var(--gold); text-transform: uppercase;
+      white-space: nowrap; padding-right: 28px;
+      border-right: 1px solid rgba(255,255,255,0.1);
+      flex-shrink: 0;
+    }
+    .michelin-item {
+      display: flex; align-items: center; gap: 12px;
+      padding: 0 28px;
+      border-right: 1px solid rgba(255,255,255,0.08);
+      flex-shrink: 0;
+    }
+    .michelin-stars { font-size: 11px; color: #E8C84A; letter-spacing: 3px; flex-shrink: 0; min-width: 36px; }
+    .michelin-info { line-height: 1.3; }
+    .michelin-name { font-family: 'Cormorant Garamond', serif; font-size: 14px; color: rgba(255,255,255,0.88); white-space: nowrap; }
+    .michelin-loc { font-size: 9px; color: rgba(255,255,255,0.35); letter-spacing: 0.2em; text-transform: uppercase; }
+
+    /* =============================================
+       SHARED STYLES
+    ============================================= */
+    .section-inner { max-width: 1200px; margin: 0 auto; }
+
+    .s-label {
+      font-family: 'Cormorant Garamond', serif;
+      font-size: 11px; letter-spacing: 0.45em;
+      color: var(--gold-dark); text-transform: uppercase;
+      display: block; margin-bottom: 18px;
+    }
+    .s-label.on-dark { color: var(--gold); }
+
+    .s-title {
+      font-family: 'Cormorant Garamond', serif;
+      font-size: clamp(28px, 3.5vw, 46px);
+      font-weight: 400; color: var(--charcoal);
+      line-height: 1.3; margin-bottom: 24px;
+    }
+    .s-title.light { color: var(--white); }
+
+    .s-rule { width: 48px; height: 1px; background: var(--gold); margin-bottom: 40px; }
+
+    .s-body { font-size: 15px; color: var(--text-mid); line-height: 2.1; font-weight: 300; }
+
+    /* =============================================
+       INTRO
+    ============================================= */
+    #intro { padding: 120px 60px; background: var(--offwhite); }
+    .intro-grid { display: grid; grid-template-columns: 1fr 1fr; gap: 100px; align-items: center; }
+    .intro-visual { position: relative; }
+    .intro-box { height: 500px; overflow: hidden; position: relative; }
+    .intro-box img { width: 100%; height: 100%; object-fit: cover; display: block; transition: transform 0.6s ease; }
+    .intro-box:hover img { transform: scale(1.03); }
+    .intro-badge {
+      position: absolute; bottom: -24px; right: -24px;
+      width: 130px; height: 130px;
+      background: var(--gold); border-radius: 50%;
+      display: flex; flex-direction: column; align-items: center; justify-content: center;
+      text-align: center; font-family: 'Cormorant Garamond', serif;
+      color: var(--charcoal-dk); z-index: 2;
+      box-shadow: 0 8px 30px rgba(201,169,110,0.45);
+    }
+    .badge-num { font-size: 36px; font-weight: 500; line-height: 1; }
+    .badge-label { font-size: 10px; letter-spacing: 0.08em; line-height: 1.5; margin-top: 4px; }
+    .intro-text { padding-left: 10px; }
+
+    /* =============================================
+       SERVICES
+    ============================================= */
+    #services { padding: 120px 60px; background: var(--cream); }
+    .services-header { display: grid; grid-template-columns: 1fr 1fr; gap: 60px; align-items: end; margin-bottom: 70px; }
+    .services-note { font-family: 'Cormorant Garamond', serif; font-size: 16px; font-style: italic; color: var(--text-light); line-height: 1.9; }
+    .services-grid { display: grid; grid-template-columns: repeat(3, 1fr); gap: 20px; }
+
+    .service-card {
+      background: var(--white); border: 1px solid rgba(44,44,44,0.09);
+      padding: 48px 40px; position: relative; overflow: hidden;
+      transition: all 0.4s ease; cursor: default;
+    }
+    .service-card::after {
+      content: ''; position: absolute; left: 0; top: 0;
+      width: 3px; height: 0; background: var(--gold);
+      transition: height 0.4s ease;
+    }
+    .service-card:hover { background: var(--charcoal); border-color: var(--charcoal); box-shadow: 0 12px 40px rgba(44,44,44,0.2); transform: translateY(-4px); }
+    .service-card:hover::after { height: 100%; }
+
+    .service-num { font-family: 'Cormorant Garamond', serif; font-size: 11px; letter-spacing: 0.4em; color: var(--gold-dark); margin-bottom: 24px; display: block; transition: color 0.4s; }
+    .service-card:hover .service-num { color: rgba(201,169,110,0.6); }
+
+    .service-title-jp { font-family: 'Noto Serif JP', serif; font-size: 19px; font-weight: 500; color: var(--charcoal); margin-bottom: 6px; transition: color 0.4s; }
+    .service-card:hover .service-title-jp { color: var(--white); }
+
+    .service-title-en { font-family: 'Cormorant Garamond', serif; font-size: 13px; font-style: italic; color: var(--gold-dark); letter-spacing: 0.08em; display: block; margin-bottom: 22px; transition: color 0.4s; }
+    .service-card:hover .service-title-en { color: var(--gold); }
+
+    .service-desc { font-size: 13px; color: var(--text-light); line-height: 2; font-weight: 300; transition: color 0.4s; }
+    .service-card:hover .service-desc { color: rgba(255,255,255,0.55); }
+
+    /* =============================================
+       ABOUT
+    ============================================= */
+    #about { padding: 120px 60px; background: var(--offwhite); }
+    .about-grid { display: grid; grid-template-columns: 5fr 6fr; gap: 100px; align-items: start; }
+    .about-visual-wrap { position: sticky; top: 120px; }
+    .about-box { height: 580px; overflow: hidden; }
+    .about-box img { width: 100%; height: 100%; object-fit: cover; display: block; transition: transform 0.6s ease; }
+    .about-box:hover img { transform: scale(1.03); }
+
+    .career-section { margin-top: 56px; }
+    .career-country-head {
+      display: flex; align-items: center; gap: 16px;
+      font-family: 'Cormorant Garamond', serif;
+      font-size: 11px; letter-spacing: 0.4em;
+      color: var(--gold-dark); text-transform: uppercase;
+      margin-bottom: 8px; margin-top: 40px;
+    }
+    .career-country-head:first-child { margin-top: 0; }
+    .career-country-head::after { content: ''; flex: 1; height: 1px; background: rgba(201,169,110,0.3); }
+    .career-item { display: flex; align-items: baseline; gap: 18px; padding: 16px 0; border-bottom: 1px solid rgba(0,0,0,0.07); }
+    .career-stars { font-size: 11px; color: #D4A853; letter-spacing: 2px; flex-shrink: 0; width: 44px; }
+    .career-name { font-family: 'Cormorant Garamond', serif; font-size: 18px; color: var(--charcoal); flex: 1; }
+    .career-region { font-family: 'Cormorant Garamond', serif; font-size: 12px; color: var(--text-light); letter-spacing: 0.1em; flex-shrink: 0; }
+
+    /* =============================================
+       CASES
+    ============================================= */
+    #cases { padding: 120px 60px; background: var(--cream); }
+    .cases-grid { display: grid; grid-template-columns: repeat(3, 1fr); gap: 28px; margin-top: 64px; }
+    .case-card { background: var(--white); overflow: hidden; position: relative; transition: transform 0.3s, box-shadow 0.3s; }
+    .case-card:hover { transform: translateY(-6px); box-shadow: 0 20px 50px rgba(0,0,0,0.1); }
+    .case-img { width: 100%; height: 200px; object-fit: cover; display: block; }
+    .case-body { padding: 36px 34px; position: relative; }
+    .case-body::before { content: ''; position: absolute; top: 0; left: 34px; right: 34px; height: 2px; background: linear-gradient(90deg, var(--gold), transparent); }
+    .case-tag { font-family: 'Cormorant Garamond', serif; font-size: 11px; letter-spacing: 0.3em; color: var(--gold-dark); text-transform: uppercase; display: block; margin-bottom: 18px; }
+    .case-issue { font-size: 12px; color: var(--text-light); margin-bottom: 10px; line-height: 1.7; font-weight: 300; }
+    .case-title { font-family: 'Noto Serif JP', serif; font-size: 16px; font-weight: 500; color: var(--charcoal); line-height: 1.6; margin-bottom: 22px; }
+    .case-result { border-top: 1px solid rgba(201,169,110,0.25); padding-top: 20px; font-size: 13px; color: var(--text-mid); line-height: 2; font-weight: 300; }
+    .case-result strong { color: var(--gold-dark); font-weight: 500; }
+
+    /* =============================================
+       FLOW
+    ============================================= */
+    #flow { padding: 120px 60px; background: var(--pale); }
+    .flow-steps { display: grid; grid-template-columns: repeat(4, 1fr); gap: 0; margin-top: 64px; position: relative; }
+    .flow-steps::before { content: ''; position: absolute; top: 40px; left: 10%; right: 10%; height: 1px; background: rgba(44,44,44,0.15); z-index: 0; }
+    .flow-step { text-align: center; padding: 0 24px; position: relative; z-index: 1; }
+    .flow-num {
+      width: 80px; height: 80px;
+      border: 1px solid rgba(44,44,44,0.2); border-radius: 50%;
+      display: flex; align-items: center; justify-content: center;
+      margin: 0 auto 28px;
+      font-family: 'Cormorant Garamond', serif; font-size: 24px; font-style: italic;
+      color: var(--charcoal); background: var(--white);
+      transition: all 0.4s;
+      box-shadow: 0 4px 16px rgba(44,44,44,0.08);
+    }
+    .flow-step:hover .flow-num { background: var(--charcoal); color: var(--white); border-color: var(--charcoal); }
+    .flow-title { font-family: 'Noto Serif JP', serif; font-size: 16px; font-weight: 500; color: var(--charcoal); margin-bottom: 12px; }
+    .flow-desc { font-size: 13px; color: var(--text-mid); line-height: 1.9; font-weight: 300; }
+
+    /* =============================================
+       CTA BANNER — gold full-width strip
+    ============================================= */
+    #cta-banner {
+      padding: 90px 60px;
+      background: var(--gold);
+      text-align: center;
+      position: relative;
+      overflow: hidden;
+    }
+    #cta-banner::before {
+      content: '';
+      position: absolute; inset: 0;
+      background: linear-gradient(135deg, rgba(255,255,255,0.08) 0%, transparent 60%);
+    }
+    .cta-banner-inner { max-width: 760px; margin: 0 auto; position: relative; z-index: 1; }
+    .cta-banner-eyebrow {
+      font-family: 'Cormorant Garamond', serif;
+      font-size: 11px; letter-spacing: 0.5em;
+      color: rgba(26,26,26,0.6); text-transform: uppercase;
+      margin-bottom: 20px; display: block;
+    }
+    .cta-banner-title {
+      font-family: 'Cormorant Garamond', serif;
+      font-size: clamp(30px, 4vw, 52px);
+      font-weight: 400;
+      color: var(--charcoal-dk);
+      line-height: 1.3; margin-bottom: 16px;
+    }
+    .cta-banner-title em { font-style: italic; }
+    .cta-banner-sub {
+      font-size: 15px;
+      color: rgba(26,26,26,0.55);
+      margin-bottom: 48px;
+      font-weight: 300;
+      letter-spacing: 0.05em;
+    }
+    .cta-banner-btn {
+      display: inline-block;
+      background: var(--charcoal-dk);
+      color: var(--gold);
+      font-family: 'Cormorant Garamond', serif;
+      font-size: 16px; font-weight: 500;
+      letter-spacing: 0.3em;
+      padding: 22px 64px;
+      text-decoration: none;
+      text-transform: uppercase;
+      transition: all 0.35s;
+    }
+    .cta-banner-btn:hover {
+      background: #000;
+      color: var(--gold-light);
+      transform: translateY(-3px);
+      box-shadow: 0 12px 40px rgba(0,0,0,0.3);
+    }
+    .cta-banner-note {
+      display: block;
+      font-size: 12px;
+      color: rgba(26,26,26,0.5);
+      margin-top: 18px;
+      letter-spacing: 0.15em;
+    }
+
+    /* =============================================
+       CONTACT — light background
+    ============================================= */
+    #contact { padding: 120px 60px; background: var(--offwhite); }
+    .contact-grid { display: grid; grid-template-columns: 1fr 1.4fr; gap: 100px; align-items: start; }
+
+    .contact-info { position: relative; }
+
+    .free-badge { display: none !important; }
+
+    .contact-info .s-body { color: var(--text-mid); font-size: 14px; }
+
+    /* Benefits list */
+    .contact-benefits { margin: 28px 0 40px; list-style: none; }
+    .contact-benefits li {
+      display: flex; align-items: center; gap: 12px;
+      padding: 10px 0;
+      border-bottom: 1px solid rgba(44,44,44,0.08);
+      font-size: 14px;
+      color: var(--text-mid);
+    }
+    .contact-benefits li::before {
+      content: '✓';
+      color: var(--gold-dark);
+      font-family: 'Cormorant Garamond', serif;
+      font-size: 16px;
+      flex-shrink: 0;
+    }
+
+    .contact-detail { }
+    .contact-detail-item { border-top: 1px solid rgba(44,44,44,0.1); padding: 16px 0; display: flex; gap: 20px; }
+    .contact-detail-item:last-child { border-bottom: 1px solid rgba(44,44,44,0.1); }
+    .contact-detail-label { font-family: 'Cormorant Garamond', serif; font-size: 11px; letter-spacing: 0.3em; color: var(--gold-dark); text-transform: uppercase; width: 80px; flex-shrink: 0; padding-top: 2px; }
+    .contact-detail-val { font-size: 14px; color: var(--text-mid); }
+
+    /* Form */
+    .form-row { display: grid; grid-template-columns: 1fr 1fr; gap: 16px; }
+    .form-group { margin-bottom: 20px; }
+    .form-label { display: block; font-family: 'Cormorant Garamond', serif; font-size: 11px; letter-spacing: 0.3em; color: var(--gold-dark); text-transform: uppercase; margin-bottom: 8px; }
+    .form-control {
+      width: 100%;
+      background: var(--white); border: 1px solid rgba(44,44,44,0.18);
+      color: var(--text-dark); padding: 14px 18px;
+      font-family: 'Noto Serif JP', serif; font-size: 14px; font-weight: 300;
+      outline: none; transition: border-color 0.3s; -webkit-appearance: none;
+    }
+    .form-control::placeholder { color: rgba(44,44,44,0.28); }
+    .form-control:focus { border-color: var(--gold); }
+    textarea.form-control { height: 130px; resize: vertical; }
+    select.form-control option { background: var(--white); color: var(--text-dark); }
+
+    /* Submit button */
+    .submit-btn {
+      width: 100%;
+      background: var(--gold);
+      border: none;
+      color: var(--charcoal-dk);
+      font-family: 'Cormorant Garamond', serif;
+      font-size: 16px; font-weight: 500;
+      letter-spacing: 0.35em;
+      padding: 22px;
+      cursor: pointer;
+      text-transform: uppercase;
+      transition: all 0.4s;
+      margin-top: 8px;
+    }
+    .submit-btn:hover { background: var(--gold-light); }
+    .submit-note {
+      text-align: center;
+      font-size: 11px;
+      color: var(--text-light);
+      letter-spacing: 0.15em;
+      margin-top: 12px;
+    }
+
+    /* =============================================
+       FOOTER
+    ============================================= */
+    footer { background: #0A0A0A; padding: 48px 60px; display: flex; justify-content: space-between; align-items: center; }
+    .footer-logo-en { font-family: 'Cormorant Garamond', serif; font-size: 20px; color: rgba(255,255,255,0.7); letter-spacing: 0.2em; }
+    .footer-logo-tag { font-family: 'Cormorant Garamond', serif; font-size: 10px; letter-spacing: 0.3em; color: var(--gold); margin-top: 6px; text-transform: uppercase; }
+    .footer-right { font-family: 'Cormorant Garamond', serif; font-size: 12px; color: rgba(255,255,255,0.25); letter-spacing: 0.1em; text-align: right; }
+    .footer-nav { display: flex; gap: 28px; list-style: none; margin-bottom: 16px; justify-content: flex-end; }
+    .footer-nav a { font-size: 12px; color: rgba(255,255,255,0.4); text-decoration: none; letter-spacing: 0.1em; transition: color 0.3s; }
+    .footer-nav a:hover { color: var(--gold); }
+
+    /* =============================================
+       ANIMATIONS
+    ============================================= */
+    .fade-up { opacity: 0; transform: translateY(30px); transition: opacity 0.7s ease, transform 0.7s ease; }
+    .fade-up.visible { opacity: 1; transform: translateY(0); }
+    .fade-up[data-delay="1"] { transition-delay: 0.1s; }
+    .fade-up[data-delay="2"] { transition-delay: 0.2s; }
+    .fade-up[data-delay="3"] { transition-delay: 0.3s; }
+    .fade-up[data-delay="4"] { transition-delay: 0.4s; }
+
+    /* =============================================
+       LANGUAGE
+    ============================================= */
+    [data-en] { display: none; }
+
+    /* =============================================
+       CTA 調整 — 強調を控えめに
+    ============================================= */
+
+    /* フローティングCTAを非表示 */
+    #floatCta { display: none; }
+
+    /* ゴールドバナーを非表示 */
+    #cta-banner { display: none; }
+
+    /* Hero CTA — アウトライン、角丸、小さめ */
+    .hero-cta {
+      background: transparent;
+      color: var(--gold);
+      border: 1px solid var(--gold);
+      padding: 12px 34px;
+      border-radius: 3px;
+      box-shadow: none;
+      font-weight: 400;
+      font-size: 14px;
+    }
+    .hero-cta::before { display: none; }
+    .hero-cta:hover {
+      background: var(--gold);
+      color: var(--charcoal-dk);
+      transform: none;
+      box-shadow: none;
+    }
+    .hero-cta-note { display: none; }
+
+    /* 初回無料バッジを非表示 */
+    .free-badge { display: none !important; }
+
+    /* Nav CTA — アウトライン、角丸、小さめ */
+    .nav-cta-link {
+      background: transparent !important;
+      color: var(--gold) !important;
+      border: 1px solid rgba(201,169,110,0.55) !important;
+      padding: 6px 14px !important;
+      border-radius: 3px !important;
+      font-weight: 400 !important;
+      letter-spacing: 0.12em !important;
+    }
+    .nav-cta-link:hover {
+      background: rgba(201,169,110,0.12) !important;
+      color: var(--gold) !important;
+      transform: none !important;
+    }
+
+    /* Submit ボタン — 角丸、小さめ */
+    .submit-btn {
+      padding: 14px;
+      border-radius: 3px;
+      box-shadow: none;
+    }
+    .submit-btn:hover {
+      transform: none;
+      box-shadow: none;
+    }
+  </style>
+</head>
+<body>
+
+  <!-- ====== FLOATING CTA ====== -->
+  <div id="floatCta">
+    <a href="#contact" class="float-cta-btn" data-jp>無料相談を申し込む</a>
+    <a href="#contact" class="float-cta-btn" data-en>Book Free Consultation</a>
+    <div class="float-cta-sub" data-jp>初回ヒアリング無料</div>
+    <div class="float-cta-sub" data-en>First session free</div>
+  </div>
+
+  <!-- ====== NAVIGATION ====== -->
+  <nav id="navbar">
+    <a href="#hero" class="nav-logo">
+      <span class="nav-logo-en">MY SOUL</span>
+      <span class="nav-logo-jp">株式会社マイソール</span>
+    </a>
+    <div class="nav-right">
+      <ul class="nav-links">
+        <li><a href="#services" data-jp>サービス</a><a href="#services" data-en>Services</a></li>
+        <li><a href="#about" data-jp>私たちについて</a><a href="#about" data-en>About</a></li>
+        <li><a href="#cases" data-jp>事例</a><a href="#cases" data-en>Cases</a></li>
+        <li><a href="#flow" data-jp>ご依頼の流れ</a><a href="#flow" data-en>Process</a></li>
+        <li>
+          <a href="#contact" class="nav-cta-link" data-jp>無料相談</a>
+          <a href="#contact" class="nav-cta-link" data-en>Free Consult</a>
+        </li>
+      </ul>
+      <div class="nav-lang">
+        <button class="lang-btn active" onclick="setLang('jp')">JP</button>
+        <button class="lang-btn" onclick="setLang('en')">EN</button>
+      </div>
+    </div>
+  </nav>
+
+  <!-- ====== HERO ====== -->
+  <section id="hero">
+    <div class="hero-bg-text">Wine</div>
+    <div class="hero-content">
+      <p class="hero-eyebrow">Wine &amp; Service Consulting</p>
+      <h1 class="hero-title" data-jp>ワインと、サービスで、<br><em>店の価値を高める。</em></h1>
+      <h1 class="hero-title" data-en>Elevate Your Restaurant<br><em>with World-Class Wine & Service.</em></h1>
+      <div class="hero-rule"></div>
+      <p class="hero-sub" data-jp>海外経験が育てた、本物のホスピタリティ。</p>
+      <p class="hero-sub" data-en>Authentic hospitality, forged through international experience.</p>
+      <a href="#contact" class="hero-cta" data-jp>無料相談を申し込む</a>
+      <a href="#contact" class="hero-cta" data-en>Book a Free Consultation</a>
+      <span class="hero-cta-note" data-jp>初回ヒアリング無料 · オンライン対応可</span>
+      <span class="hero-cta-note" data-en>First session free · Online available</span>
+    </div>
+    <div class="michelin-bar">
+      <div class="michelin-bar-label">Michelin Experience</div>
+      <div class="michelin-item">
+        <span class="michelin-stars">★★★</span>
+        <div class="michelin-info">
+          <div class="michelin-name">Osteria Francescana</div>
+          <div class="michelin-loc">Italy · Modena</div>
+        </div>
+      </div>
+      <div class="michelin-item">
+        <span class="michelin-stars">★★★</span>
+        <div class="michelin-info">
+          <div class="michelin-name">Villa Crespi</div>
+          <div class="michelin-loc">Italy · Orta San Giulio</div>
+        </div>
+      </div>
+      <div class="michelin-item">
+        <span class="michelin-stars">★</span>
+        <div class="michelin-info">
+          <div class="michelin-name">La Ciau del Tornavento</div>
+          <div class="michelin-loc">Italy · Treiso</div>
+        </div>
+      </div>
+      <div class="michelin-item">
+        <span class="michelin-stars">★★★</span>
+        <div class="michelin-info">
+          <div class="michelin-name">龍吟</div>
+          <div class="michelin-loc">Japan · Tokyo</div>
+        </div>
+      </div>
+      <div class="michelin-item">
+        <span class="michelin-stars">★</span>
+        <div class="michelin-info">
+          <div class="michelin-name">Gucci Osteria Tokyo</div>
+          <div class="michelin-loc">Japan · Tokyo</div>
+        </div>
+      </div>
+    </div>
+  </section>
+
+  <!-- ====== INTRO ====== -->
+  <section id="intro">
+    <div class="section-inner">
+      <div class="intro-grid">
+        <div class="intro-visual fade-up">
+          <div class="intro-box">
+            <img src="https://images.unsplash.com/photo-1510812431401-41d2bd2722f3?w=900&auto=format&fit=crop&q=80" alt="ワインセラー">
+          </div>
+          <div class="intro-badge">
+            <span class="badge-num">5</span>
+            <span class="badge-label">Michelin<br>Restaurants</span>
+          </div>
+        </div>
+        <div class="intro-text fade-up" data-delay="2">
+          <span class="s-label">Our Philosophy</span>
+          <h2 class="s-title" data-jp>三ツ星の現場が、<br>私たちの教科書。</h2>
+          <h2 class="s-title" data-en>Three Stars Were<br>Our Classroom.</h2>
+          <div class="s-rule"></div>
+          <p class="s-body" data-jp>
+            株式会社マイソールは、イタリアおよび日本のミシュランガイド掲載レストランでの実務経験を持つコンサルタントが、飲食店のワインサービス・オペレーション品質の向上を支援するコンサルティング会社です。
+            <br><br>
+            マニュアルや理論ではなく、三ツ星の現場で磨かれたリアルなノウハウを、あなたの店に届けます。個人経営のファインダイニングやイタリアン・フレンチを中心に、世界水準のサービスを実現するための伴走型サポートを提供しています。
+          </p>
+          <p class="s-body" data-en>
+            MY SOUL is a wine and service consulting firm founded by consultants with hands-on experience at Michelin-starred restaurants in Italy and Japan.
+            <br><br>
+            We don't teach theory — we bring real knowledge forged in three-star kitchens directly to your restaurant. Specializing in independent fine dining, Italian, and French establishments across Japan.
+          </p>
+        </div>
+      </div>
+    </div>
+  </section>
+
+  <!-- ====== SERVICES ====== -->
+  <section id="services">
+    <div class="section-inner">
+      <div class="services-header">
+        <div class="fade-up">
+          <span class="s-label">Services</span>
+          <h2 class="s-title" data-jp>世界基準のノウハウで、<br>あなたの店を変える。</h2>
+          <h2 class="s-title" data-en>Transform Your Restaurant<br>with World-Class Expertise.</h2>
+          <div class="s-rule"></div>
+        </div>
+        <p class="services-note fade-up" data-delay="2" data-jp>"ワイントレーニングからマニュアル整備まで、<br>サービスに関わるすべてをトータルでサポートします。"</p>
+        <p class="services-note fade-up" data-delay="2" data-en>"From wine training to operations manuals —<br>we support every aspect of your service."</p>
+      </div>
+      <div class="services-grid">
+        <div class="service-card fade-up" data-delay="1">
+          <span class="service-num">01</span>
+          <div class="service-title-jp" data-jp>ワイントレーニング</div>
+          <div class="service-title-jp" data-en>Wine Training</div>
+          <span class="service-title-en" data-jp>Wine Training</span>
+          <span class="service-title-en" data-en>For Your Team</span>
+          <p class="service-desc" data-jp>ミシュラン三ツ星の現場で培ったワイン知識・テイスティング・ペアリングの考え方を、スタッフのレベルに合わせて実践的に指導。知識だけでなく、自信を持って提案できる人材を育てます。</p>
+          <p class="service-desc" data-en>Practical wine education drawn from three-star experience. Tasting, pairing, and confident recommendation — tailored to your team's level.</p>
+        </div>
+        <div class="service-card fade-up" data-delay="2">
+          <span class="service-num">02</span>
+          <div class="service-title-jp" data-jp>サービスオペレーション</div>
+          <div class="service-title-jp" data-en>Service Operations</div>
+          <span class="service-title-en" data-jp>Service Operations</span>
+          <span class="service-title-en" data-en>Design & Improvement</span>
+          <p class="service-desc" data-jp>グローバルスタンダードの接客フロー・テーブルマナー・動線設計を整備し、ゲストが感動する体験をデザインします。現場に即した改善提案で、即日から変化を実感できます。</p>
+          <p class="service-desc" data-en>We design world-standard service flows, table etiquette, and floor operations that create memorable guest experiences — with immediately actionable improvements.</p>
+        </div>
+        <div class="service-card fade-up" data-delay="3">
+          <span class="service-num">03</span>
+          <div class="service-title-jp" data-jp>ワインリスト作成</div>
+          <div class="service-title-jp" data-en>Wine List Curation</div>
+          <span class="service-title-en" data-jp>Wine List Curation</span>
+          <span class="service-title-en" data-en>Profitable & On-Brand</span>
+          <p class="service-desc" data-jp>料理との調和・価格帯・仕入れ効率を考慮した、店のコンセプトに最適なワインリストを構築。収益性とゲスト体験を両立したリストを一から作ります。</p>
+          <p class="service-desc" data-en>We build wine lists that balance concept alignment, food pairing, procurement efficiency, and profitability — curated from scratch for your restaurant.</p>
+        </div>
+        <div class="service-card fade-up" data-delay="2">
+          <span class="service-num">04</span>
+          <div class="service-title-jp" data-jp>ドリンクリスト作成</div>
+          <div class="service-title-jp" data-en>Drink List Design</div>
+          <span class="service-title-en" data-jp>Drink List Design</span>
+          <span class="service-title-en" data-en>Beyond Wine</span>
+          <p class="service-desc" data-jp>ノンアルコール・食前酒・カクテル・デジェスティフまで、ワインにとどまらないトータルのドリンク体験をデザイン。客単価アップにも直結します。</p>
+          <p class="service-desc" data-en>From aperitifs to digestifs and non-alcoholic options — we design a complete beverage experience that elevates every course and drives revenue.</p>
+        </div>
+        <div class="service-card fade-up" data-delay="3">
+          <span class="service-num">05</span>
+          <div class="service-title-jp" data-jp>マニュアル作成</div>
+          <div class="service-title-jp" data-en>Operations Manual</div>
+          <span class="service-title-en" data-jp>Operations Manual</span>
+          <span class="service-title-en" data-en>Standardize Excellence</span>
+          <p class="service-desc" data-jp>属人化したサービスを標準化し、新人スタッフでも世界水準のサービスが実現できる実用的なオペレーションマニュアルを作成。教育コストを削減し、品質を安定させます。</p>
+          <p class="service-desc" data-en>We create practical operations manuals that standardize your unique service style — so any new staff member can deliver world-class hospitality from day one.</p>
+        </div>
+      </div>
+    </div>
+  </section>
+
+  <!-- ====== ABOUT ====== -->
+  <section id="about">
+    <div class="section-inner">
+      <div class="about-grid">
+        <div class="about-visual-wrap fade-up">
+          <div class="about-box">
+            <img src="https://images.unsplash.com/photo-1551218808-94e220e084d2?w=900&auto=format&fit=crop&q=80" alt="ファインダイニング">
+          </div>
+        </div>
+        <div class="fade-up" data-delay="2">
+          <span class="s-label">About</span>
+          <h2 class="s-title" data-jp>世界の最高峰で、<br>サービスを学んだ。</h2>
+          <h2 class="s-title" data-en>We Learned Service<br>at the World's Best.</h2>
+          <div class="s-rule"></div>
+          <p class="s-body" data-jp>株式会社マイソールのコンサルタントは、イタリアのモデナやピエモンテ、東京の名店で実際に働いた経験を持っています。世界50ベストレストランにも選ばれたOsteria Francescanaをはじめ、複数のミシュラン三ツ星レストランの現場で磨かれたサービスの哲学が、私たちのコンサルティングの礎です。<br><br>単なるアドバイスではなく、現場に入り、共に考え、実行まで伴走します。</p>
+          <p class="s-body" data-en>MY SOUL consultants have worked directly in Italy's finest dining rooms and Tokyo's most celebrated restaurants. The service philosophy developed at multiple three-Michelin-star establishments is the foundation of everything we do.<br><br>We don't just advise — we step into your restaurant, think alongside you, and stay until the change is real.</p>
+          <div class="career-section">
+            <div class="career-country-head" data-jp>イタリア</div>
+            <div class="career-country-head" data-en>Italy</div>
+            <div class="career-item"><span class="career-stars">★★★</span><span class="career-name">Osteria Francescana</span><span class="career-region">Modena</span></div>
+            <div class="career-item"><span class="career-stars">★★★</span><span class="career-name">Villa Crespi</span><span class="career-region">Orta San Giulio</span></div>
+            <div class="career-item"><span class="career-stars">★</span><span class="career-name">La Ciau del Tornavento</span><span class="career-region">Treiso, Piemonte</span></div>
+            <div class="career-country-head" style="margin-top:32px;" data-jp>日本</div>
+            <div class="career-country-head" style="margin-top:32px;" data-en>Japan</div>
+            <div class="career-item"><span class="career-stars">★★★</span><span class="career-name">龍吟</span><span class="career-region">Tokyo</span></div>
+            <div class="career-item"><span class="career-stars">★</span><span class="career-name">Gucci Osteria Tokyo</span><span class="career-region">Tokyo</span></div>
+          </div>
+        </div>
+      </div>
+    </div>
+  </section>
+
+  <!-- ====== CASES ====== -->
+  <section id="cases">
+    <div class="section-inner">
+      <div class="fade-up">
+        <span class="s-label">Case Studies</span>
+        <h2 class="s-title" data-jp>導入事例</h2>
+        <h2 class="s-title" data-en>Client Results</h2>
+        <div class="s-rule"></div>
+      </div>
+      <div class="cases-grid">
+        <div class="case-card fade-up" data-delay="1">
+          <img class="case-img" src="https://images.pexels.com/photos/25884444/pexels-photo-25884444.jpeg?auto=compress&cs=tinysrgb&w=600&h=600&fit=crop" alt="Fine Dining Tokyo">
+          <div class="case-body">
+            <span class="case-tag">Fine Dining · Tokyo</span>
+            <p class="case-issue" data-jp>課題：スタッフのワイン知識のばらつきによるサービス品質の不安定さ</p>
+            <p class="case-issue" data-en>Challenge: Inconsistent wine knowledge causing uneven service quality</p>
+            <h3 class="case-title" data-jp>ワイントレーニングで全スタッフが自信を持ってワインを提案できる体制を構築</h3>
+            <h3 class="case-title" data-en>Built a team-wide wine recommendation capability through structured training</h3>
+            <div class="case-result" data-jp>3ヶ月の集中プログラムを実施。<strong>ワイン売上が約35%向上</strong>し、リピート率も改善。スタッフの自発的な提案が増え、客単価アップにも直結。</div>
+            <div class="case-result" data-en>3-month intensive program resulted in a <strong>~35% increase in wine sales</strong>, improved repeat rates, and higher average spend per guest.</div>
+          </div>
+        </div>
+        <div class="case-card fade-up" data-delay="2">
+          <img class="case-img" src="https://images.unsplash.com/photo-1476224203421-9ac39bcb3327?w=600&auto=format&fit=crop&q=80" alt="Italian Restaurant Osaka">
+          <div class="case-body">
+            <span class="case-tag">Italian Restaurant · Osaka</span>
+            <p class="case-issue" data-jp>課題：開業前のワインリスト・サービスフロー未整備</p>
+            <p class="case-issue" data-en>Challenge: No wine list or service flow in place before opening</p>
+            <h3 class="case-title" data-jp>開業前コンサルでゼロからワインリストとオペレーションマニュアルを構築</h3>
+            <h3 class="case-title" data-en>Built a complete wine list and operations manual before opening day</h3>
+            <div class="case-result" data-jp>コンセプトと予算に最適なワインリスト30本を選定。<strong>オープン初月からスムーズな営業</strong>を実現。</div>
+            <div class="case-result" data-en>Selected 30 wines matched to concept and budget. <strong>Operations ran smoothly from day one</strong>.</div>
+          </div>
+        </div>
+        <div class="case-card fade-up" data-delay="3">
+          <img class="case-img" src="https://images.unsplash.com/photo-1553361371-9b22f78e8b1d?w=600&auto=format&fit=crop&q=80" alt="Bistro Nagoya">
+          <div class="case-body">
+            <span class="case-tag">Bistro · Nagoya</span>
+            <p class="case-issue" data-jp>課題：グラスワインの回転率と利益率の低さ</p>
+            <p class="case-issue" data-en>Challenge: Low turnover and margins on by-the-glass wines</p>
+            <h3 class="case-title" data-jp>グラスワイン構成の見直しで収益性と顧客満足度を同時改善</h3>
+            <h3 class="case-title" data-en>Redesigned the by-the-glass selection to boost profitability and satisfaction</h3>
+            <div class="case-result" data-jp>仕入れ先と構成の最適化を実施。<strong>ドリンク原価率が8ポイント改善</strong>し、ゲストの満足度スコアも向上。</div>
+            <div class="case-result" data-en>Procurement optimized. <strong>Beverage cost rate improved by 8 points</strong>, and guest satisfaction scores increased.</div>
+          </div>
+        </div>
+      </div>
+    </div>
+  </section>
+
+  <!-- ====== FLOW ====== -->
+  <section id="flow">
+    <div class="section-inner">
+      <div class="fade-up" style="text-align:center;">
+        <span class="s-label" style="display:block;text-align:center;">Process</span>
+        <h2 class="s-title" style="text-align:center;" data-jp>ご依頼の流れ</h2>
+        <h2 class="s-title" style="text-align:center;" data-en>How We Work Together</h2>
+        <div class="s-rule" style="margin:0 auto;"></div>
+      </div>
+      <div class="flow-steps">
+        <div class="flow-step fade-up" data-delay="1">
+          <div class="flow-num">01</div>
+          <div class="flow-title" data-jp>無料相談</div>
+          <div class="flow-title" data-en>Free Consultation</div>
+          <p class="flow-desc" data-jp>フォームよりご連絡ください。現状のお悩みをヒアリングします。オンライン・対面どちらでも対応可能です。</p>
+          <p class="flow-desc" data-en>Contact us via the form. We'll discuss your challenges — online or in person.</p>
+        </div>
+        <div class="flow-step fade-up" data-delay="2">
+          <div class="flow-num">02</div>
+          <div class="flow-title" data-jp>現状診断</div>
+          <div class="flow-title" data-en>Assessment</div>
+          <p class="flow-desc" data-jp>実際に店舗に伺い、サービス・ワインリスト・オペレーションの現状を丁寧に診断します。</p>
+          <p class="flow-desc" data-en>We visit your restaurant to carefully assess your service, wine list, and operations.</p>
+        </div>
+        <div class="flow-step fade-up" data-delay="3">
+          <div class="flow-num">03</div>
+          <div class="flow-title" data-jp>プラン提案</div>
+          <div class="flow-title" data-en>Proposal</div>
+          <p class="flow-desc" data-jp>課題に合わせたオーダーメイドのプランを、期間・内容・スケジュールとともにご提案します。</p>
+          <p class="flow-desc" data-en>We present a custom plan with clear scope, timeline, and deliverables.</p>
+        </div>
+        <div class="flow-step fade-up" data-delay="4">
+          <div class="flow-num">04</div>
+          <div class="flow-title" data-jp>実行・伴走</div>
+          <div class="flow-title" data-en>Execution</div>
+          <p class="flow-desc" data-jp>現場に入り込みながら確実に実行。定期フォローアップで成果を確認します。</p>
+          <p class="flow-desc" data-en>We work alongside you in your restaurant with regular follow-up to ensure real results.</p>
+        </div>
+      </div>
+    </div>
+  </section>
+
+  <!-- ====== CTA BANNER ====== -->
+  <section id="cta-banner">
+    <div class="cta-banner-inner fade-up">
+      <span class="cta-banner-eyebrow">First Step</span>
+      <h2 class="cta-banner-title" data-jp>あなたの店を、<br><em>次のステージへ。</em></h2>
+      <h2 class="cta-banner-title" data-en>Ready to Elevate<br><em>Your Restaurant?</em></h2>
+      <p class="cta-banner-sub" data-jp>三ツ星の現場経験を、あなたのビジネスに。まずは無料のヒアリングから始めましょう。</p>
+      <p class="cta-banner-sub" data-en>Three-star expertise, applied to your restaurant. Let's start with a free conversation.</p>
+      <a href="#contact" class="cta-banner-btn" data-jp>無料相談を申し込む</a>
+      <a href="#contact" class="cta-banner-btn" data-en>Book a Free Consultation</a>
+      <span class="cta-banner-note" data-jp>初回ヒアリング無料 · 全国対応 · オンライン可</span>
+      <span class="cta-banner-note" data-en>First session free · Nationwide · Online available</span>
+    </div>
+  </section>
+
+  <!-- ====== CONTACT ====== -->
+  <section id="contact">
+    <div class="section-inner">
+      <div class="contact-grid">
+
+        <div class="fade-up">
+          <div class="free-badge" data-jp>初回<br><span>無料相談</span></div>
+          <div class="free-badge" data-en>Free<br><span>Consultation</span></div>
+          <span class="s-label">Contact</span>
+          <h2 class="s-title" data-jp>まずは、<br>お気軽にご相談ください。</h2>
+          <h2 class="s-title" data-en>Let's Start<br>a Conversation.</h2>
+          <div class="s-rule"></div>
+          <p class="s-body" data-jp>現状のお悩みをお聞かせください。ヒアリングのみのご相談も大歓迎です。東京を中心に全国対応しております。</p>
+          <p class="s-body" data-en>Tell us about your challenges. Even a simple listening session is welcome. We serve clients throughout Japan, primarily in Tokyo.</p>
+          <ul class="contact-benefits" data-jp>
+            <li>初回ヒアリングは完全無料</li>
+            <li>全国対応（オンライン可）</li>
+            <li>日本語・英語どちらでも対応</li>
+            <li>個人店〜中規模レストランまで対応</li>
+          </ul>
+          <ul class="contact-benefits" data-en>
+            <li>First consultation is completely free</li>
+            <li>Nationwide, online sessions available</li>
+            <li>Japanese & English supported</li>
+            <li>Individual restaurants to mid-size groups</li>
+          </ul>
+          <div class="contact-detail">
+            <div class="contact-detail-item">
+              <span class="contact-detail-label">Area</span>
+              <span class="contact-detail-val" data-jp>東京中心 / 全国対応</span>
+              <span class="contact-detail-val" data-en>Tokyo-based / Nationwide</span>
+            </div>
+            <div class="contact-detail-item">
+              <span class="contact-detail-label" data-jp>対応</span>
+              <span class="contact-detail-label" data-en>Format</span>
+              <span class="contact-detail-val" data-jp>対面・オンライン</span>
+              <span class="contact-detail-val" data-en>In-person & Online</span>
+            </div>
+            <div class="contact-detail-item">
+              <span class="contact-detail-label">Lang</span>
+              <span class="contact-detail-val">日本語 / English</span>
+            </div>
+          </div>
+        </div>
+
+        <form class="contact-form fade-up" data-delay="2" name="contact" method="POST" action="/thanks.html" data-netlify="true" netlify-honeypot="bot-field">
+          <input type="hidden" name="form-name" value="contact">
+          <p style="display:none"><input name="bot-field"></p>
+          <div class="form-row">
+            <div class="form-group">
+              <label class="form-label" data-jp>お名前 *</label>
+              <label class="form-label" data-en>Name *</label>
+              <input type="text" name="name" class="form-control" placeholder="山田 太郎" required>
+            </div>
+            <div class="form-group">
+              <label class="form-label" data-jp>店舗名</label>
+              <label class="form-label" data-en>Restaurant</label>
+              <input type="text" name="restaurant" class="form-control" placeholder="レストラン〇〇">
+            </div>
+          </div>
+          <div class="form-group">
+            <label class="form-label">Email *</label>
+            <input type="email" name="email" class="form-control" placeholder="info@restaurant.com" required>
+          </div>
+          <div class="form-group">
+            <label class="form-label" data-jp>ご相談内容</label>
+            <label class="form-label" data-en>Service Interest</label>
+            <select name="service" class="form-control">
+              <option>ワイントレーニング / Wine Training</option>
+              <option>サービスオペレーション / Service Operations</option>
+              <option>ワインリスト作成 / Wine List Curation</option>
+              <option>ドリンクリスト作成 / Drink List Design</option>
+              <option>マニュアル作成 / Operations Manual</option>
+              <option>その他・まとめてご相談 / Other</option>
+            </select>
+          </div>
+          <div class="form-group">
+            <label class="form-label" data-jp>メッセージ</label>
+            <label class="form-label" data-en>Message</label>
+            <textarea name="message" class="form-control" placeholder="現状のお悩みや、ご希望をお気軽にご記入ください。 / Tell us about your restaurant and what you're hoping to improve."></textarea>
+          </div>
+          <button type="submit" class="submit-btn" data-jp>無料相談を申し込む</button>
+          <button type="submit" class="submit-btn" data-en>Book Free Consultation</button>
+          <p class="submit-note" data-jp>送信後、2営業日以内にご連絡いたします。</p>
+          <p class="submit-note" data-en>We'll respond within 2 business days.</p>
+        </form>
+
+      </div>
+    </div>
+  </section>
+
+  <!-- ====== FOOTER ====== -->
+  <footer>
+    <div>
+      <div class="footer-logo-en">MY SOUL</div>
+      <div class="footer-logo-tag">Wine &amp; Service Consulting</div>
+    </div>
+    <div class="footer-right">
+      <ul class="footer-nav">
+        <li><a href="#services" data-jp>サービス</a><a href="#services" data-en>Services</a></li>
+        <li><a href="#about" data-jp>私たちについて</a><a href="#about" data-en>About</a></li>
+        <li><a href="#cases" data-jp>事例</a><a href="#cases" data-en>Cases</a></li>
+        <li><a href="#contact" data-jp>お問い合わせ</a><a href="#contact" data-en>Contact</a></li>
+      </ul>
+      <div>© 2026 MY SOUL Inc. All Rights Reserved. 株式会社マイソール</div>
+    </div>
+  </footer>
+
+  <!-- ====== JAVASCRIPT ====== -->
+  <script>
+    // Navbar scroll
+    const navbar = document.getElementById('navbar');
+    window.addEventListener('scroll', () => {
+      navbar.classList.toggle('scrolled', window.scrollY > 80);
+    });
+
+    // Floating CTA — show after 500px
+    const floatCta = document.getElementById('floatCta');
+    window.addEventListener('scroll', () => {
+      floatCta.classList.toggle('show', window.scrollY > 500);
+    });
+
+    // Scroll fade-in
+    const fadeEls = document.querySelectorAll('.fade-up');
+    const observer = new IntersectionObserver((entries) => {
+      entries.forEach(e => {
+        if (e.isIntersecting) { e.target.classList.add('visible'); observer.unobserve(e.target); }
+      });
+    }, { threshold: 0.12 });
+    fadeEls.forEach(el => observer.observe(el));
+
+    // Language toggle
+    function setLang(lang) {
+      const btns = document.querySelectorAll('.lang-btn');
+      const blockTags = ['DIV','P','H1','H2','H3','UL','LI','SECTION','TEXTAREA'];
+      if (lang === 'en') {
+        document.querySelectorAll('[data-jp]').forEach(el => el.style.display = 'none');
+        document.querySelectorAll('[data-en]').forEach(el => {
+          el.style.display = blockTags.includes(el.tagName) ? 'block' : 'inline-block';
+        });
+      } else {
+        document.querySelectorAll('[data-en]').forEach(el => el.style.display = 'none');
+        document.querySelectorAll('[data-jp]').forEach(el => {
+          el.style.display = blockTags.includes(el.tagName) ? 'block' : 'inline-block';
+        });
+      }
+      btns.forEach(b => b.classList.toggle('active', b.textContent === lang.toUpperCase()));
+    }
+    setLang('jp');
+  </script>
+
+</body>
+</html>

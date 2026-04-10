@@ -1,0 +1,764 @@
+<!DOCTYPE html>
+<html lang="ja">
+<head>
+  <meta charset="UTF-8">
+  <meta name="viewport" content="width=device-width, initial-scale=1.0">
+  <title>Decanterino | MY SOUL Shop</title>
+  <link rel="preconnect" href="https://fonts.googleapis.com">
+  <link rel="preconnect" href="https://fonts.gstatic.com" crossorigin>
+  <link href="https://fonts.googleapis.com/css2?family=Cormorant+Garamond:ital,wght@0,300;0,400;0,500;0,600;1,300;1,400;1,500&family=Noto+Serif+JP:wght@300;400;500;600&display=swap" rel="stylesheet">
+  <style>
+    /* =============================================
+       PALETTE D — Ivory & Charcoal (MY SOUL共通)
+    ============================================= */
+    :root {
+      --charcoal:     #2C2C2C;
+      --charcoal-dk:  #1A1A1A;
+      --offwhite:     #FFFEF9;
+      --cream:        #F5F2ED;
+      --pale:         #EFEDE8;
+      --gold:         #C9A96E;
+      --gold-dark:    #A07840;
+      --gold-light:   #E0C99A;
+      --white:        #FFFFFF;
+      --text-dark:    #1A1A1A;
+      --text-mid:     #4A4A4A;
+      --text-light:   #8A8A8A;
+    }
+
+    *, *::before, *::after { margin: 0; padding: 0; box-sizing: border-box; }
+    html { scroll-behavior: smooth; }
+    body {
+      font-family: 'Noto Serif JP', serif;
+      background: var(--offwhite);
+      color: var(--text-dark);
+      line-height: 1.8;
+      overflow-x: hidden;
+    }
+
+    /* =============================================
+       NAVIGATION
+    ============================================= */
+    #navbar {
+      position: fixed;
+      top: 0; left: 0; right: 0;
+      z-index: 1000;
+      padding: 22px 60px;
+      display: flex;
+      justify-content: space-between;
+      align-items: center;
+      transition: all 0.5s ease;
+    }
+    #navbar.scrolled {
+      background: rgba(26,26,26,0.96);
+      backdrop-filter: blur(14px);
+      padding: 14px 60px;
+      box-shadow: 0 1px 30px rgba(0,0,0,0.4);
+    }
+    .nav-logo { text-decoration: none; }
+    .nav-logo-en {
+      font-family: 'Cormorant Garamond', serif;
+      font-size: 22px; font-weight: 400;
+      color: var(--white); letter-spacing: 0.2em; display: block; line-height: 1;
+    }
+    .nav-logo-jp {
+      font-size: 9px; letter-spacing: 0.35em;
+      color: var(--gold); margin-top: 4px; display: block;
+    }
+    .nav-right { display: flex; align-items: center; gap: 36px; }
+    .nav-links { display: flex; gap: 28px; list-style: none; align-items: center; }
+    .nav-links a {
+      font-family: 'Cormorant Garamond', serif;
+      font-size: 14px; color: rgba(255,255,255,0.8);
+      text-decoration: none; letter-spacing: 0.12em;
+      transition: color 0.3s; position: relative;
+    }
+    .nav-links a::after {
+      content: ''; position: absolute; bottom: -3px; left: 0;
+      width: 0; height: 1px; background: var(--gold); transition: width 0.3s;
+    }
+    .nav-links a:hover { color: var(--gold); }
+    .nav-links a:hover::after { width: 100%; }
+    .nav-links a.active { color: var(--gold); }
+    .nav-back {
+      font-family: 'Cormorant Garamond', serif;
+      font-size: 13px; color: rgba(255,255,255,0.5);
+      text-decoration: none; letter-spacing: 0.15em;
+      display: flex; align-items: center; gap: 8px;
+      transition: color 0.3s;
+    }
+    .nav-back:hover { color: var(--gold); }
+
+    /* =============================================
+       HERO
+    ============================================= */
+    #hero {
+      height: 70vh; min-height: 560px;
+      background:
+        linear-gradient(150deg, rgba(16,16,16,0.86) 0%, rgba(44,44,44,0.76) 60%, rgba(60,60,60,0.65) 100%),
+        url('https://images.unsplash.com/photo-1510812431401-41d2bd2722f3?w=1920&auto=format&fit=crop&q=80') center/cover no-repeat;
+      display: flex; flex-direction: column;
+      justify-content: center; align-items: center;
+      text-align: center; position: relative;
+    }
+    .hero-content { position: relative; z-index: 1; padding: 0 20px; }
+    .hero-eyebrow {
+      font-family: 'Cormorant Garamond', serif;
+      font-size: 11px; letter-spacing: 0.55em;
+      color: var(--gold); text-transform: uppercase; margin-bottom: 24px;
+    }
+    .hero-title {
+      font-family: 'Cormorant Garamond', serif;
+      font-size: clamp(42px, 7vw, 90px);
+      font-weight: 300; font-style: italic;
+      color: var(--white); line-height: 1.1;
+      letter-spacing: 0.06em; margin-bottom: 20px;
+    }
+    .hero-rule {
+      width: 1px; height: 50px;
+      background: linear-gradient(to bottom, transparent, var(--gold), transparent);
+      margin: 0 auto 20px;
+    }
+    .hero-sub {
+      font-family: 'Cormorant Garamond', serif;
+      font-size: clamp(14px, 1.6vw, 17px);
+      font-style: italic;
+      color: rgba(255,255,255,0.65);
+      letter-spacing: 0.12em;
+    }
+
+    /* =============================================
+       INTRO — What is Decanterino
+    ============================================= */
+    #intro { padding: 100px 60px; background: var(--offwhite); }
+    .intro-inner { max-width: 1100px; margin: 0 auto; display: grid; grid-template-columns: 1fr 1fr; gap: 90px; align-items: center; }
+
+    .s-label {
+      font-family: 'Cormorant Garamond', serif;
+      font-size: 11px; letter-spacing: 0.45em;
+      color: var(--gold-dark); text-transform: uppercase;
+      display: block; margin-bottom: 18px;
+    }
+    .s-title {
+      font-family: 'Cormorant Garamond', serif;
+      font-size: clamp(28px, 3.5vw, 44px);
+      font-weight: 400; color: var(--charcoal);
+      line-height: 1.3; margin-bottom: 24px;
+    }
+    .s-rule { width: 48px; height: 1px; background: var(--gold); margin-bottom: 36px; }
+    .s-body { font-size: 15px; color: var(--text-mid); line-height: 2.1; font-weight: 300; }
+
+    .intro-features { margin-top: 40px; }
+    .feature-item {
+      display: flex; align-items: flex-start; gap: 20px;
+      padding: 18px 0;
+      border-bottom: 1px solid rgba(44,44,44,0.08);
+    }
+    .feature-icon {
+      width: 40px; height: 40px; flex-shrink: 0;
+      border: 1px solid rgba(201,169,110,0.5);
+      border-radius: 50%;
+      display: flex; align-items: center; justify-content: center;
+      font-size: 16px; color: var(--gold-dark);
+    }
+    .feature-text { }
+    .feature-title { font-family: 'Noto Serif JP', serif; font-size: 14px; font-weight: 500; color: var(--charcoal); margin-bottom: 4px; }
+    .feature-desc { font-size: 12px; color: var(--text-light); line-height: 1.8; font-weight: 300; }
+
+    /* Intro right — visual */
+    .intro-visual {
+      background: linear-gradient(145deg, var(--charcoal) 0%, var(--charcoal-dk) 100%);
+      height: 480px; display: flex; align-items: center; justify-content: center;
+      position: relative; overflow: hidden;
+    }
+    .intro-visual::before {
+      content: '';
+      position: absolute; inset: 0;
+      background: radial-gradient(ellipse at 40% 60%, rgba(201,169,110,0.12) 0%, transparent 65%);
+    }
+    .intro-visual-text {
+      font-family: 'Cormorant Garamond', serif;
+      font-size: 110px; font-style: italic;
+      color: rgba(201,169,110,0.12); user-select: none; position: relative; z-index: 1;
+    }
+    .made-in-italy {
+      position: absolute; bottom: 28px; right: 28px;
+      font-family: 'Cormorant Garamond', serif;
+      font-size: 11px; letter-spacing: 0.35em;
+      color: var(--gold); text-transform: uppercase;
+    }
+    .patent-badge {
+      position: absolute; top: 28px; left: 28px;
+      border: 1px solid rgba(201,169,110,0.4);
+      padding: 8px 16px;
+      font-family: 'Cormorant Garamond', serif;
+      font-size: 10px; letter-spacing: 0.3em;
+      color: var(--gold); text-transform: uppercase;
+    }
+
+    /* =============================================
+       VIDEO SECTION
+    ============================================= */
+    #video { padding: 80px 60px; background: var(--charcoal-dk); }
+    .video-inner { max-width: 1000px; margin: 0 auto; text-align: center; }
+    .video-label {
+      font-family: 'Cormorant Garamond', serif;
+      font-size: 11px; letter-spacing: 0.45em;
+      color: var(--gold); text-transform: uppercase;
+      display: block; margin-bottom: 16px;
+    }
+    .video-title {
+      font-family: 'Cormorant Garamond', serif;
+      font-size: clamp(24px, 3vw, 38px);
+      font-weight: 300; font-style: italic;
+      color: var(--white); margin-bottom: 12px;
+    }
+    .video-sub {
+      font-size: 13px; color: rgba(255,255,255,0.45);
+      letter-spacing: 0.1em; margin-bottom: 48px; font-weight: 300;
+    }
+    .video-wrap {
+      position: relative; padding-bottom: 56.25%;
+      height: 0; overflow: hidden;
+      border: 1px solid rgba(201,169,110,0.2);
+    }
+    .video-wrap iframe {
+      position: absolute; top: 0; left: 0;
+      width: 100%; height: 100%; border: none;
+    }
+
+    /* =============================================
+       PRODUCTS
+    ============================================= */
+    #products { padding: 100px 60px; background: var(--offwhite); }
+    .products-inner { max-width: 1100px; margin: 0 auto; }
+    .products-header { text-align: center; margin-bottom: 70px; }
+    .products-header .s-rule { margin: 0 auto; }
+
+    .products-grid {
+      display: grid;
+      grid-template-columns: repeat(3, 1fr);
+      gap: 28px;
+    }
+
+    .product-card {
+      background: var(--white);
+      border: 1px solid rgba(44,44,44,0.08);
+      display: flex; flex-direction: column;
+      transition: transform 0.3s, box-shadow 0.3s;
+      position: relative;
+    }
+    .product-card:hover {
+      transform: translateY(-6px);
+      box-shadow: 0 18px 48px rgba(0,0,0,0.1);
+    }
+
+    /* Badge */
+    .product-badge {
+      position: absolute; top: 16px; left: 16px; z-index: 2;
+      font-family: 'Cormorant Garamond', serif;
+      font-size: 9px; letter-spacing: 0.35em;
+      background: var(--gold); color: var(--charcoal-dk);
+      padding: 4px 12px; text-transform: uppercase;
+    }
+    .product-badge.new { background: var(--charcoal); color: var(--gold); }
+
+    .product-img-wrap {
+      height: 300px; overflow: hidden;
+      background: var(--cream);
+      display: flex; align-items: center; justify-content: center;
+    }
+    .product-img-wrap img {
+      max-height: 100%; max-width: 100%;
+      object-fit: contain; object-position: center;
+      transition: transform 0.5s ease;
+      padding: 20px;
+    }
+    .product-card:hover .product-img-wrap img { transform: scale(1.04); }
+
+    .product-body {
+      padding: 32px 28px 36px;
+      flex: 1; display: flex; flex-direction: column;
+    }
+
+    .product-category {
+      font-family: 'Cormorant Garamond', serif;
+      font-size: 10px; letter-spacing: 0.4em;
+      color: var(--gold-dark); text-transform: uppercase;
+      margin-bottom: 10px;
+    }
+    .product-name {
+      font-family: 'Cormorant Garamond', serif;
+      font-size: 22px; font-weight: 400;
+      color: var(--charcoal); margin-bottom: 4px;
+      line-height: 1.2;
+    }
+    .product-name-sub {
+      font-family: 'Cormorant Garamond', serif;
+      font-size: 13px; font-style: italic;
+      color: var(--text-light); margin-bottom: 18px;
+    }
+    .product-divider { width: 32px; height: 1px; background: var(--gold); margin-bottom: 18px; }
+    .product-desc {
+      font-size: 13px; color: var(--text-mid);
+      line-height: 1.95; font-weight: 300;
+      flex: 1;
+    }
+
+    /* Includes list */
+    .product-includes { margin: 20px 0 24px; }
+    .product-includes-title {
+      font-family: 'Cormorant Garamond', serif;
+      font-size: 10px; letter-spacing: 0.3em;
+      color: var(--gold-dark); text-transform: uppercase;
+      margin-bottom: 10px;
+    }
+    .product-includes ul { list-style: none; }
+    .product-includes li {
+      font-size: 12px; color: var(--text-light);
+      padding: 5px 0; border-bottom: 1px solid rgba(44,44,44,0.06);
+      display: flex; align-items: center; gap: 8px; font-weight: 300;
+    }
+    .product-includes li::before {
+      content: '—'; color: var(--gold); font-family: 'Cormorant Garamond', serif; flex-shrink: 0;
+    }
+
+    .product-footer {
+      display: flex; align-items: center; justify-content: space-between;
+      padding-top: 20px;
+      border-top: 1px solid rgba(44,44,44,0.08);
+    }
+    .product-price {
+      font-family: 'Cormorant Garamond', serif;
+      font-size: 26px; font-weight: 400; color: var(--charcoal);
+    }
+    .product-price span {
+      font-size: 13px; color: var(--text-light);
+      letter-spacing: 0.1em; margin-left: 2px;
+    }
+    .product-buy {
+      display: inline-block;
+      font-family: 'Cormorant Garamond', serif;
+      font-size: 12px; letter-spacing: 0.25em;
+      color: var(--gold-dark);
+      border: 1px solid rgba(160,120,64,0.5);
+      padding: 9px 20px;
+      text-decoration: none;
+      text-transform: uppercase;
+      border-radius: 2px;
+      transition: all 0.3s;
+    }
+    .product-buy:hover {
+      background: var(--charcoal);
+      color: var(--gold);
+      border-color: var(--charcoal);
+    }
+
+    /* =============================================
+       HOW IT WORKS
+    ============================================= */
+    #how { padding: 100px 60px; background: var(--pale); }
+    .how-inner { max-width: 1000px; margin: 0 auto; text-align: center; }
+    .how-steps {
+      display: grid; grid-template-columns: repeat(3, 1fr);
+      gap: 40px; margin-top: 60px;
+    }
+    .how-step { }
+    .how-num {
+      width: 70px; height: 70px;
+      border: 1px solid rgba(44,44,44,0.2);
+      border-radius: 50%;
+      display: flex; align-items: center; justify-content: center;
+      margin: 0 auto 22px;
+      font-family: 'Cormorant Garamond', serif;
+      font-size: 22px; font-style: italic;
+      color: var(--charcoal); background: var(--white);
+      box-shadow: 0 4px 14px rgba(44,44,44,0.06);
+    }
+    .how-title { font-family: 'Noto Serif JP', serif; font-size: 16px; font-weight: 500; color: var(--charcoal); margin-bottom: 12px; }
+    .how-desc { font-size: 13px; color: var(--text-mid); line-height: 1.9; font-weight: 300; }
+
+    /* =============================================
+       BRAND QUOTE
+    ============================================= */
+    #quote {
+      padding: 80px 60px;
+      background: var(--charcoal);
+      text-align: center;
+    }
+    .quote-inner { max-width: 760px; margin: 0 auto; }
+    .quote-mark {
+      font-family: 'Cormorant Garamond', serif;
+      font-size: 60px; color: rgba(201,169,110,0.3);
+      line-height: 0.5; margin-bottom: 32px; display: block;
+    }
+    .quote-text {
+      font-family: 'Cormorant Garamond', serif;
+      font-size: clamp(18px, 2.5vw, 26px);
+      font-style: italic; font-weight: 300;
+      color: rgba(255,255,255,0.85);
+      line-height: 1.7; margin-bottom: 28px;
+      letter-spacing: 0.03em;
+    }
+    .quote-source {
+      font-family: 'Cormorant Garamond', serif;
+      font-size: 12px; letter-spacing: 0.35em;
+      color: var(--gold); text-transform: uppercase;
+    }
+
+    /* =============================================
+       INQUIRY
+    ============================================= */
+    #inquiry { padding: 100px 60px; background: var(--cream); }
+    .inquiry-inner { max-width: 700px; margin: 0 auto; text-align: center; }
+    .inquiry-inner .s-rule { margin: 0 auto; }
+    .inquiry-body { font-size: 15px; color: var(--text-mid); line-height: 2; margin-bottom: 48px; font-weight: 300; }
+    .inquiry-btn {
+      display: inline-block;
+      font-family: 'Cormorant Garamond', serif;
+      font-size: 14px; font-weight: 400;
+      letter-spacing: 0.28em; color: var(--gold-dark);
+      border: 1px solid rgba(160,120,64,0.6);
+      padding: 13px 42px;
+      text-decoration: none; text-transform: uppercase;
+      border-radius: 2px; transition: all 0.35s;
+    }
+    .inquiry-btn:hover { background: var(--charcoal); color: var(--gold); border-color: var(--charcoal); }
+    .inquiry-note {
+      display: block; font-size: 12px;
+      color: var(--text-light); margin-top: 16px; letter-spacing: 0.1em;
+    }
+
+    /* =============================================
+       FOOTER
+    ============================================= */
+    footer {
+      background: #0A0A0A; padding: 44px 60px;
+      display: flex; justify-content: space-between; align-items: center;
+    }
+    .footer-logo-en { font-family: 'Cormorant Garamond', serif; font-size: 20px; color: rgba(255,255,255,0.7); letter-spacing: 0.2em; }
+    .footer-logo-tag { font-family: 'Cormorant Garamond', serif; font-size: 10px; letter-spacing: 0.3em; color: var(--gold); margin-top: 6px; text-transform: uppercase; }
+    .footer-right { font-family: 'Cormorant Garamond', serif; font-size: 12px; color: rgba(255,255,255,0.25); letter-spacing: 0.1em; text-align: right; }
+    .footer-nav { display: flex; gap: 28px; list-style: none; margin-bottom: 14px; justify-content: flex-end; }
+    .footer-nav a { font-size: 12px; color: rgba(255,255,255,0.4); text-decoration: none; letter-spacing: 0.1em; transition: color 0.3s; }
+    .footer-nav a:hover { color: var(--gold); }
+
+    /* =============================================
+       ANIMATIONS
+    ============================================= */
+    .fade-up { opacity: 0; transform: translateY(28px); transition: opacity 0.7s ease, transform 0.7s ease; }
+    .fade-up.visible { opacity: 1; transform: translateY(0); }
+    .fade-up[data-delay="1"] { transition-delay: 0.1s; }
+    .fade-up[data-delay="2"] { transition-delay: 0.2s; }
+    .fade-up[data-delay="3"] { transition-delay: 0.3s; }
+  </style>
+</head>
+<body>
+
+  <!-- ====== NAVIGATION ====== -->
+  <nav id="navbar">
+    <a href="index.html" class="nav-logo">
+      <span class="nav-logo-en">MY SOUL</span>
+      <span class="nav-logo-jp">株式会社マイソール</span>
+    </a>
+    <div class="nav-right">
+      <ul class="nav-links">
+        <li><a href="index.html#services">サービス</a></li>
+        <li><a href="index.html#about">私たちについて</a></li>
+        <li><a href="index.html#cases">事例</a></li>
+        <li><a href="shop.html" class="active">Shop</a></li>
+        <li><a href="index.html#contact">お問い合わせ</a></li>
+      </ul>
+    </div>
+  </nav>
+
+  <!-- ====== HERO ====== -->
+  <section id="hero">
+    <div class="hero-content">
+      <p class="hero-eyebrow">MY SOUL Select · Wine Tools</p>
+      <h1 class="hero-title">Decanterino</h1>
+      <div class="hero-rule"></div>
+      <p class="hero-sub">The first wine & spirits dynamo system. Made in Italy.</p>
+    </div>
+  </section>
+
+  <!-- ====== INTRO ====== -->
+  <section id="intro">
+    <div class="intro-inner">
+
+      <div class="fade-up">
+        <span class="s-label">What is Decanterino</span>
+        <h2 class="s-title">ワインを、<br>瞬時に開かせる。</h2>
+        <div class="s-rule"></div>
+        <p class="s-body">
+          Decanterino（デカンテリーノ）は、イタリアの建築家カルロ・ベナティが開発した世界初のワイン・スピリッツ用「ダイナモシステム」です。
+          <br><br>
+          不活性素材による複雑な多孔質構造を通じてワインを「マイクロオキシゲーション（微細酸化）」することで、従来のデキャンタや空気入れでは実現できなかった即時の開きを可能にします。この独自の技術は「Decanterinato（デカンテリナート）」と呼ばれ、国際特許を取得しています。
+          <br><br>
+          ムラノガラスの伝統と現代のデザインが融合した一点一点手作りの作品は、ワインを楽しむ体験そのものを美しいものに変えます。
+        </p>
+
+        <div class="intro-features" style="margin-top:36px;">
+          <div class="feature-item">
+            <div class="feature-icon">⬡</div>
+            <div class="feature-text">
+              <div class="feature-title">国際特許取得技術</div>
+              <div class="feature-desc">ガラスマイクロスフィアによるマイクロオキシゲーション。世界初のシステム。</div>
+            </div>
+          </div>
+          <div class="feature-item">
+            <div class="feature-icon">✦</div>
+            <div class="feature-text">
+              <div class="feature-title">Made in Italy — 手工芸品</div>
+              <div class="feature-desc">ムラノガラスの伝統を継承。各ピースは個別にナンバリングされた限定品。</div>
+            </div>
+          </div>
+          <div class="feature-item">
+            <div class="feature-icon">◎</div>
+            <div class="feature-text">
+              <div class="feature-title">即時使用可能</div>
+              <div class="feature-desc">開封直後のワインでも通すだけで最適な状態に。長時間の待機不要。</div>
+            </div>
+          </div>
+        </div>
+      </div>
+
+      <div class="fade-up" data-delay="2">
+        <div class="intro-visual">
+          <div class="patent-badge">International Patent</div>
+          <div class="intro-visual-text">D</div>
+          <div class="made-in-italy">Made in Italy</div>
+        </div>
+      </div>
+
+    </div>
+  </section>
+
+  <!-- ====== VIDEO ====== -->
+  <section id="video">
+    <div class="video-inner fade-up">
+      <span class="video-label">Product Film</span>
+      <h2 class="video-title">Decanterino in Action</h2>
+      <p class="video-sub">デカンテリーノの使い方と、その効果をご覧ください。</p>
+      <div class="video-wrap">
+        <iframe
+          src="https://www.youtube.com/embed/7y0g6D-PKbo"
+          title="Decanterino Product Video"
+          allow="accelerometer; autoplay; clipboard-write; encrypted-media; gyroscope; picture-in-picture"
+          allowfullscreen>
+        </iframe>
+      </div>
+    </div>
+  </section>
+
+  <!-- ====== PRODUCTS ====== -->
+  <section id="products">
+    <div class="products-inner">
+      <div class="products-header fade-up">
+        <span class="s-label" style="display:block;text-align:center;">Product Line-up</span>
+        <h2 class="s-title" style="text-align:center;">3つのラインナップ</h2>
+        <div class="s-rule"></div>
+      </div>
+
+      <div class="products-grid">
+
+        <!-- ONE -->
+        <div class="product-card fade-up" data-delay="1">
+          <div class="product-badge new">New Release</div>
+          <div class="product-img-wrap">
+            <img
+              src="https://decanterino.com/wp-content/uploads/2026/01/2-370x444.webp"
+              alt="Decanterino ONE"
+              loading="lazy"
+            >
+          </div>
+          <div class="product-body">
+            <span class="product-category">Entry Line</span>
+            <div class="product-name">Decanterino</div>
+            <div class="product-name-sub">ONE</div>
+            <div class="product-divider"></div>
+            <p class="product-desc">
+              ガラスマイクロスフィア技術を初めて体験するのに最適なエントリーモデル。ワインとスピリッツを瞬時に最適な状態へと導きます。Made in Italy。
+            </p>
+            <div class="product-includes">
+              <div class="product-includes-title">セット内容</div>
+              <ul>
+                <li>カラ（本体）× 1</li>
+                <li>ファセットスフィア（白・緑・赤）× 各1</li>
+                <li>ガラスマイクロスフィア（ポーチ入り）</li>
+                <li>グラスタンブラー × 1</li>
+                <li>体験ブロシュア</li>
+              </ul>
+            </div>
+            <div class="product-footer">
+              <div class="product-price">€159<span>EUR</span></div>
+              <a href="https://decanterino.com/en/product/decanterino-one/" target="_blank" class="product-buy">購入する</a>
+            </div>
+          </div>
+        </div>
+
+        <!-- POP MURANO -->
+        <div class="product-card fade-up" data-delay="2">
+          <div class="product-badge">Murano Glass</div>
+          <div class="product-img-wrap">
+            <img
+              src="https://decanterino.com/wp-content/uploads/2025/09/Decanterino-POP-foto-3b-370x444.jpg"
+              alt="Decanterino POP Murano"
+              loading="lazy"
+            >
+          </div>
+          <div class="product-body">
+            <span class="product-category">Standard Line</span>
+            <div class="product-name">Decanterino</div>
+            <div class="product-name-sub">POP MURANO</div>
+            <div class="product-divider"></div>
+            <p class="product-desc">
+              ムラノガラスで仕上げたカラを使用したスタンダードモデル。ワイン評論家アンドレア・グリニャッフィーニが「シンプルで知的、機能的かつ美しい」と評した逸品。
+            </p>
+            <div class="product-includes">
+              <div class="product-includes-title">セット内容</div>
+              <ul>
+                <li>テイスティンググラス × 2</li>
+                <li>カラ（ムラノガラス製）× 1</li>
+                <li>ファセットスフィア × 6（白・緑・赤 各2）</li>
+                <li>ガラスマイクロスフィア（ポーチ入り）</li>
+                <li>グラスタンブラー × 1</li>
+                <li>レッドウッドプレゼンテーションボックス</li>
+              </ul>
+            </div>
+            <div class="product-footer">
+              <div class="product-price">€379<span>EUR</span></div>
+              <a href="https://decanterino.com/en/product/decanterino-pop-murano/" target="_blank" class="product-buy">購入する</a>
+            </div>
+          </div>
+        </div>
+
+        <!-- C.U.L.T. -->
+        <div class="product-card fade-up" data-delay="3">
+          <div class="product-badge" style="background:var(--charcoal-dk); color:var(--gold);">Flagship</div>
+          <div class="product-img-wrap" style="background:var(--charcoal-dk);">
+            <img
+              src="https://decanterino.com/wp-content/uploads/2025/06/FOTO-CULT-1-370x444.jpg"
+              alt="Decanterino C.U.L.T."
+              loading="lazy"
+            >
+          </div>
+          <div class="product-body">
+            <span class="product-category">Flagship / Limited</span>
+            <div class="product-name">Decanterino</div>
+            <div class="product-name-sub">C.U.L.T.</div>
+            <div class="product-divider"></div>
+            <p class="product-desc">
+              デカンテリーノの最高峰。イタリア最高水準の手工芸で作られた芸術品であり、ナンバリングされた限定品。「美しさとエレガンスにこだわる人だけのための、exclusive な体験」を提供します。
+            </p>
+            <div class="product-includes">
+              <div class="product-includes-title">特徴</div>
+              <ul>
+                <li>最高峰のイタリア手工芸品</li>
+                <li>個別ナンバリング（限定生産）</li>
+                <li>国際特許取得技術を最高仕様で実装</li>
+                <li>コレクターズアイテムとしての価値</li>
+              </ul>
+            </div>
+            <div class="product-footer">
+              <div class="product-price">€1,290<span>EUR</span></div>
+              <a href="https://decanterino.com/en/" target="_blank" class="product-buy">詳細・購入</a>
+            </div>
+          </div>
+        </div>
+
+      </div>
+    </div>
+  </section>
+
+  <!-- ====== HOW IT WORKS ====== -->
+  <section id="how">
+    <div class="how-inner">
+      <div class="fade-up">
+        <span class="s-label" style="display:block;text-align:center;">How to Use</span>
+        <h2 class="s-title" style="text-align:center;">シンプルな3ステップ</h2>
+        <div class="s-rule" style="margin:0 auto;"></div>
+      </div>
+      <div class="how-steps">
+        <div class="how-step fade-up" data-delay="1">
+          <div class="how-num">01</div>
+          <div class="how-title">セットする</div>
+          <p class="how-desc">カラにファセットスフィアとガラスマイクロスフィアをセット。グラスの上に置くだけ。</p>
+        </div>
+        <div class="how-step fade-up" data-delay="2">
+          <div class="how-num">02</div>
+          <div class="how-title">注ぐ</div>
+          <p class="how-desc">ワインをカラに通してグラスへ。多孔質構造がマイクロオキシゲーションを即座に実現。</p>
+        </div>
+        <div class="how-step fade-up" data-delay="3">
+          <div class="how-num">03</div>
+          <div class="how-title">楽しむ</div>
+          <p class="how-desc">デキャンタや待ち時間なしに、ワインが最高の状態で開いた香りと味わいをすぐに堪能できます。</p>
+        </div>
+      </div>
+    </div>
+  </section>
+
+  <!-- ====== QUOTE ====== -->
+  <section id="quote">
+    <div class="quote-inner fade-up">
+      <span class="quote-mark">"</span>
+      <p class="quote-text">
+        A new tool — simple, intelligent, functional, portable, versatile.<br>
+        It demystifies the ritual of decanting, making it smart, fast,<br>
+        intuitive, effective, beautiful.
+      </p>
+      <div class="quote-source">Andrea Grignaffini — Wine Critic</div>
+    </div>
+  </section>
+
+  <!-- ====== INQUIRY ====== -->
+  <section id="inquiry">
+    <div class="inquiry-inner fade-up">
+      <span class="s-label" style="display:block;text-align:center;">Contact</span>
+      <h2 class="s-title" style="text-align:center;">ご購入・ご質問はこちら</h2>
+      <div class="s-rule" style="margin:0 auto;"></div>
+      <p class="inquiry-body">
+        Decanterino製品に関するご質問、業務用（レストラン・ホテル向け）のご購入相談など、お気軽にお問い合わせください。
+      </p>
+      <a href="index.html#contact" class="inquiry-btn">お問い合わせ</a>
+      <span class="inquiry-note">または <a href="https://decanterino.com/en/" target="_blank" style="color:var(--gold-dark); text-decoration:none;">decanterino.com</a> より直接ご購入いただけます。</span>
+    </div>
+  </section>
+
+  <!-- ====== FOOTER ====== -->
+  <footer>
+    <div>
+      <div class="footer-logo-en">MY SOUL</div>
+      <div class="footer-logo-tag">Wine &amp; Service Consulting</div>
+    </div>
+    <div class="footer-right">
+      <ul class="footer-nav">
+        <li><a href="index.html#services">サービス</a></li>
+        <li><a href="index.html#about">私たちについて</a></li>
+        <li><a href="shop.html">Shop</a></li>
+        <li><a href="index.html#contact">お問い合わせ</a></li>
+      </ul>
+      <div>© 2026 MY SOUL Inc. All Rights Reserved.</div>
+    </div>
+  </footer>
+
+  <script>
+    // Navbar scroll
+    const navbar = document.getElementById('navbar');
+    window.addEventListener('scroll', () => {
+      navbar.classList.toggle('scrolled', window.scrollY > 60);
+    });
+
+    // Fade-in on scroll
+    const fadeEls = document.querySelectorAll('.fade-up');
+    const observer = new IntersectionObserver((entries) => {
+      entries.forEach(e => {
+        if (e.isIntersecting) { e.target.classList.add('visible'); observer.unobserve(e.target); }
+      });
+    }, { threshold: 0.1 });
+    fadeEls.forEach(el => observer.observe(el));
+  </script>
+
+</body>
+</html>
